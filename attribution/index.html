@@ -25,10 +25,15 @@
 
     <h1>Attribution</h1>
 
-    Mapterhorn uses the following open-data sources to build its terrain tiles. For a full list in JSON format see
-    <a href="https://download.mapterhorn.com/attribution.json">attribution.json</a>.
+    Mapterhorn uses the following open-data sources to build its terrain and imagery tiles. For a full list in JSON
+    format see
+    <a href="https://download.mapterhorn.com/attribution.json">attribution.json</a> (Mapterhorn Terrain) and <a
+        href="https://download.mapterhorn.com/imagery/attribution.json">imagery/attribution.json</a> (Mapterhorn
+    Imagery).
 
-    <div id="attribution">
+    <div id="attribution-terrain">
+    </div>
+    <div id="attribution-imagery">
     </div>
 
     <div class="footer">
@@ -46,15 +51,18 @@
 
     <script type="text/javascript">
 
-        const buildList = async () => {
-            const request = await fetch('https://download.mapterhorn.com/attribution.json');
+        const buildList = async (layer) => {
+            const folder = layer === 'terrain' ? '' : 'imagery/';
+            const idPrefix = layer === 'terrain' ? '' : 'imagery-';
+
+            const request = await fetch(`https://download.mapterhorn.com/${folder}attribution.json`);
             const entries = await request.json();
-            const attribution = document.getElementById('attribution');
+            const attribution = document.getElementById(`attribution-${layer}`);
             let totalSize = 0;
             for (const entry of entries) {
                 const nameTitle = document.createElement('h4');
                 nameTitle.textContent = entry['name'];
-                nameTitle.id = entry['source'];
+                nameTitle.id = `${idPrefix}${entry['source']}`;
                 attribution.appendChild(nameTitle);
 
                 const ul = document.createElement('ul');
@@ -77,7 +85,7 @@
                 const linksLi = document.createElement('li');
                 linksLi.innerHTML = `<a href="${entry['license_pdf']}">LICENSE.pdf</a> · `;
                 linksLi.innerHTML += `<a href="${entry['website']}">Website</a> · `;
-                linksLi.innerHTML += `<a href="/coverage?source=${entry['source']}">Coverage</a> · `;
+                linksLi.innerHTML += `<a href="/coverage?layer=${layer}&source=${entry['source']}">Coverage</a> · `;
                 linksLi.innerHTML += `<a href="${entry['tarball_url']}">Raw Download (${(entry['tarball_size'] / Math.pow(1024, 3)).toFixed(1)} GiB)</a>`
                 ul.appendChild(linksLi);
 
@@ -89,6 +97,10 @@
             sizeP.textContent = `Total raw data size: ${(totalSize / Math.pow(1024, 4)).toFixed(1)} TiB.`;
             attribution.prepend(sizeP);
 
+            const subtitle = document.createElement('h2');
+            subtitle.textContent = layer === 'terrain' ? 'Mapterhorn Terrain' : 'Mapterhorn Imagery';
+            attribution.prepend(subtitle);
+
             if (window.location.hash) {
                 const el = document.querySelector(window.location.hash);
                 if (el) {
@@ -96,7 +108,8 @@
                 }
             }
         }
-        buildList();
+        buildList('terrain');
+        buildList('imagery');
     </script>
 </body>
 

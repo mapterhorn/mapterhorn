@@ -55,10 +55,17 @@
     <h1>Data Access</h1>
 
     <p>
-        Mapterhorn <span id="version"></span> distributes Terrarium-encoded terrain
-        rgb tiles as webp images with 512 pixel width. The tiles are bundled into multiple PMTiles archives listed
-        below. Alternatively, single tiles can be retrieved from a zxy-endpoint.
+        Mapterhorn Terrain distributes Terrarium-encoded terrain rgb tiles as
+        lossless webp images with 512 pixel width.
     </p>
+
+    <p>
+        Mapterhorn Imagery distributes true-color imagery tiles as lossy webp images
+        with 512 pixel width.
+    </p>
+
+    <p>The tiles are bundled into multiple PMTiles archives listed below. Alternatively, single tiles can be retrieved
+        from a zxy-endpoint.</p>
 
     <p>
         <a href="https://www.cloudflare.com/">Cloudflare</a> is generously supporting Mapterhorn with <a
@@ -69,11 +76,39 @@
 
     <h2 id="tiles-endpoint">Single Tile HTTP Endpoint</h2>
     <p>
-        Tile zxy endpoint: <code>https://tiles.mapterhorn.com/{z}/{x}/{y}.webp</code>
+        Mapterhorn Terrain tile zxy endpoint:
     </p>
+    <ul>
+        <li>
+            <code>https://tiles.mapterhorn.com/{z}/{x}/{y}.webp</code>
+        </li>
+    </ul>
+
     <p>
-        TileJSON endpoint: <code>https://tiles.mapterhorn.com/tilejson.json</code>
+        Mapterhorn Terrain TileJSON endpoint:
     </p>
+    <ul>
+        <li>
+            <code>https://tiles.mapterhorn.com/tilejson.json</code>
+        </li>
+    </ul>
+    <p>
+        Mapterhorn Imagery tile zxy endpoint:
+    </p>
+    <ul>
+        <li>
+            <code>https://tiles.mapterhorn.com/imagery/{z}/{x}/{y}.webp</code>
+        </li>
+    </ul>
+
+    <p>
+        Mapterhorn Imagery TileJSON endpoint:
+    </p>
+    <ul>
+        <li>
+            <code>https://tiles.mapterhorn.com/imagery/tilejson.json</code>
+        </li>
+    </ul>
 
     <h2 id="area-extracts">Area Extracts</h2>
     <p>
@@ -143,13 +178,14 @@
     </code></pre>
     </p>
 
-    <h2 id="mirrors">Mirrors</h2>
+    <h2 id="mirrors">Mirrors Mapterhorn Terrain</h2>
     <p>
-        Mapterhorn's PMTiles are available on the primary download server <a href="https://download.mapterhorn.com/">https://download.mapterhorn.com/</a> and on multiple mirrors:
+        Mapterhorn's PMTiles are available on the primary download server <a
+            href="https://download.mapterhorn.com/">https://download.mapterhorn.com/</a> and on multiple mirrors:
     </p>
 
     <p>
-        <span id="mirror-list"></span>
+        <span id="mirror-list-terrain"></span>
     </p>
 
     <p>
@@ -157,16 +193,19 @@
             href="https://download.mapterhorn.com/mirrorstatus.json">mirrorstatus.json</a>.
     </p>
 
-    <h2 id="file-list">File List</h2>
+    <h2 id="file-list">File List Mapterhorn Terrain</h2>
     <p>
         For a full list of PMTiles download URLs in JSON format see <a
             href="https://download.mapterhorn.com/download_urls.json">download_urls.json</a>.
     </p>
     <p>
-        Total PMTiles size: <span id="total-size"></span>.
+        Mapterhorn Terrain version: <span id="version-terrain"></span>.
     </p>
     <p>
-        Total number of PMTiles files: <span id="total-pmtiles-count"></span>.
+        Total PMTiles size: <span id="total-size-terrain"></span>.
+    </p>
+    <p>
+        Total number of PMTiles files: <span id="total-pmtiles-count-terrain"></span>.
     </p>
 
     <table>
@@ -180,7 +219,52 @@
                 <th>mirrors</th>
             </tr>
         </thead>
-        <tbody id="table-body">
+        <tbody id="table-body-terrain">
+        </tbody>
+    </table>
+
+    <h2 id="mirrors">Mirrors Mapterhorn Imagery</h2>
+    <p>
+        Mapterhorn's PMTiles are available on the primary download server <a
+            href="https://download.mapterhorn.com/imagery/">https://download.mapterhorn.com/imagery/</a> and on multiple mirrors:
+    </p>
+
+    <p>
+        <span id="mirror-list-imagery"></span>
+    </p>
+
+    <p>
+        For the current update status of the mirrors see <a
+            href="https://download.mapterhorn.com/imagery/mirrorstatus.json">mirrorstatus.json</a>.
+    </p>
+
+    <h2 id="file-list-imagery">File List Mapterhorn Imagery</h2>
+    <p>
+        For a full list of PMTiles download URLs in JSON format see <a
+            href="https://download.mapterhorn.com/imagery/download_urls.json">imagery/download_urls.json</a>.
+    </p>
+    <p>
+        Mapterhorn Imagery version: <span id="version-imagery"></span>.
+    </p>
+    <p>
+        Total PMTiles size: <span id="total-size-imagery"></span>.
+    </p>
+    <p>
+        Total number of PMTiles files: <span id="total-pmtiles-count-imagery"></span>.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>name</th>
+                <th class="hide-mobile">zoom</th>
+                <th>size</th>
+                <th class="hide-mobile">md5sum</th>
+                <th>coverage</th>
+                <th>mirrors</th>
+            </tr>
+        </thead>
+        <tbody id="table-body-imagery">
         </tbody>
     </table>
 
@@ -198,11 +282,12 @@
     </div>
 
     <script type="text/javascript">
-        const buildList = async () => {
-            const request = await fetch('https://download.mapterhorn.com/download_urls.json');
+        const buildList = async (layer) => {
+            const folder = layer === 'terrain' ? '' : 'imagery/';
+            const request = await fetch(`https://download.mapterhorn.com/${folder}download_urls.json`);
             const data = await request.json();
 
-            const mirrorRequest = await fetch('https://download.mapterhorn.com/mirrorstatus.json')
+            const mirrorRequest = await fetch(`https://download.mapterhorn.com/${folder}mirrorstatus.json`)
             const mirrorstatus = await mirrorRequest.json();
 
             const version = `v${data['version']}`;
@@ -211,16 +296,16 @@
                 ...data['items'].filter(item => item['name'] !== 'planet.pmtiles')
             ];
 
-            const versionSpan = document.getElementById('version');
+            const versionSpan = document.getElementById(`version-${layer}`);
             versionSpan.textContent = version;
 
-            const totalPMTilesCountSpan = document.getElementById('total-pmtiles-count');
+            const totalPMTilesCountSpan = document.getElementById(`total-pmtiles-count-${layer}`);
             totalPMTilesCountSpan.textContent = data['items'].length;
 
-            const mirrorListSpan = document.getElementById('mirror-list');
+            const mirrorListSpan = document.getElementById(`mirror-list-${layer}`);
             mirrorListSpan.innerHTML = Object.entries(mirrorstatus['mirrors']).map(([name, mirror]) => `<a href="${mirror['homepage']}">${name}</a>`).join('<br>');
 
-            const tableBody = document.getElementById('table-body');
+            const tableBody = document.getElementById(`table-body-${layer}`);
 
             let totalSize = 0;
             for (const item of items) {
@@ -255,7 +340,7 @@
                     const coverageA = document.createElement('a');
                     const mapLon = 0.5 * (item['min_lon'] + item['max_lon']);
                     const mapLat = 0.5 * (item['min_lat'] + item['max_lat'])
-                    coverageA.href = `/coverage?bbox=${item['min_lon']},${item['min_lat']},${item['max_lon']},${item['max_lat']}#map=5/${mapLat}/${mapLon}`;
+                    coverageA.href = `/coverage?layer=${layer}&bbox=${item['min_lon']},${item['min_lat']},${item['max_lon']},${item['max_lat']}#map=5/${mapLat}/${mapLon}`;
                     coverageA.textContent = 'partial';
                     coverageTd.appendChild(coverageA);
                 }
@@ -273,10 +358,11 @@
                 tableBody.appendChild(tr);
                 totalSize += item['size'];
             }
-            const sizeSpan = document.getElementById('total-size');
+            const sizeSpan = document.getElementById(`total-size-${layer}`);
             sizeSpan.textContent = `${(totalSize / Math.pow(1024, 4)).toFixed(1)} TiB`;
         }
-        buildList();
+        buildList('terrain');
+        buildList('imagery');
     </script>
 </body>
 

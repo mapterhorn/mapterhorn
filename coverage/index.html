@@ -21,17 +21,37 @@
             bottom: 0;
             width: 100%;
         }
+
+        #layerSwitcher {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 6px 8px;
+            font-family: sans-serif;
+            font-size: 14px;
+        }
     </style>
 </head>
 
 <body>
     <div id='map'></div>
+    <div id="layerSwitcher">
+        <select id="layerSelect">
+            <option value="terrain">Terrain</option>
+            <option value="imagery">Imagery</option>
+        </select>
+    </div>
 
     <script>
         maplibregl.setRTLTextPlugin(
             'https://unpkg.com/@mapbox/mapbox-gl-rtl-text@0.3.0/dist/mapbox-gl-rtl-text.js',
             true
         );
+        const params = new URLSearchParams(window.location.search);
+        const layer = params.get('layer') ?? 'terrain';
+        layerSelect.value = layer;
 
         const map = new maplibregl.Map({
             container: 'map',
@@ -70,10 +90,21 @@
         }
         map.addControl(new LogoControl(), 'bottom-left');
 
-        const addOverlay = async () => {
+        const getGlobalSource = (layer) => {
+            return layer === 'terrain' ? 'glo30' : 'zzbluemarble';
+        }
+
+        let onClick = null;
+        let popup = null;
+
+        const addOverlay = async (layer) => {
+            const folder = layer === 'terrain' ? '' : 'imagery/';
+            const idPrefix = layer === 'terrain' ? '' : 'imagery-';
+            const globalSource = getGlobalSource(layer);
+
             map.addSource('coverage', {
                 'type': 'vector',
-                'url': 'https://single-archive-tiles.mapterhorn.com/coverage.json'
+                'url': `https://single-archive-tiles.mapterhorn.com/${folder}coverage.json`
             });
 
             map.addLayer({
@@ -85,7 +116,7 @@
                     'fill-sort-key': [
                         'match',
                         ['get', 'source'],
-                        'glo30',
+                        globalSource,
                         0,
                         1
                     ]
@@ -94,7 +125,7 @@
                     'fill-color': [
                         'match',
                         ['get', 'source'],
-                        'glo30',
+                        globalSource,
                         'rgba(255, 255, 255, 0.3)',
                         'rgba(26, 188, 156, 0.3)'
                     ]
@@ -109,14 +140,14 @@
                     'line-width': 2,
                     'line-color': [
                         'case',
-                        ['==', ['get', 'source'], 'glo30'],
+                        ['==', ['get', 'source'], globalSource],
                         'rgba(255, 255, 255, 1.0)',
                         'rgba(26, 188, 156, 0.6)'
                     ]
                 }
             });
 
-            const request = await fetch('https://download.mapterhorn.com/download_urls.json');
+            const request = await fetch(`https://download.mapterhorn.com/${folder}download_urls.json`);
             const data = await request.json();
             const items = data['items'].filter(item => item['name'] !== 'planet.pmtiles');
 
@@ -174,10 +205,10 @@
                 }
             });
 
-            const attributionRequest = await fetch('https://download.mapterhorn.com/attribution.json');
+            const attributionRequest = await fetch(`https://download.mapterhorn.com/${folder}attribution.json`);
             const attributionData = await attributionRequest.json();
             const sourceToResolution = Object.fromEntries(attributionData.map(item => [item['source'], item['resolution']]));
-            map.on('click', e => {
+            onClick = map.on('click', e => {
                 const features = map.queryRenderedFeatures(e.point, {
                     layers: ['pmtiles-fill', 'coverage-fill']
                 });
@@ -191,19 +222,19 @@
                         pmtilesPopup = f.properties['popup'];
                     }
                     else if (f.layer.id === 'coverage-fill') {
-                        dataSources += `<a href="/attribution/#${f.properties['source']}">${f.properties['source']}</a>, ${sourceToResolution[f.properties['source']]} m, <a href="#" onclick="highlightSource('${f.properties['source']}')">coverage</a><br>`;
+                        dataSources += `<a href="/attribution/#${idPrefix}${f.properties['source']}">${f.properties['source']}</a>, ${sourceToResolution[f.properties['source']]} m, <a href="#" onclick="highlightSource('${f.properties['source']}')">coverage</a><br>`;
                     }
                 });
 
-                let popupContent = '<strong>Low resolution z0-z12:</strong><br>';
-                popupContent += '<a href="https://download.mapterhorn.com/planet.pmtiles">planet.pmtiles</a><br>';
+                let popupContent = '<strong>Low resolution z0-z13:</strong><br>';
+                popupContent += `<a href="https://download.mapterhorn.com/${folder}planet.pmtiles">planet.pmtiles</a><br>`;
                 if (pmtilesPopup !== '') {
-                    popupContent += '<strong>High resolution z13+:</strong><br>';
+                    popupContent += '<strong>High resolution z14+:</strong><br>';
                     popupContent += pmtilesPopup;
                 }
                 popupContent += `<strong>Data sources:</strong><br>${dataSources}`;
 
-                new maplibregl.Popup()
+                popup = new maplibregl.Popup()
                     .setLngLat(e.lngLat)
                     .setHTML(popupContent)
                     .addTo(map);
@@ -214,6 +245,22 @@
             map.on('mouseleave', 'coverage-fill', () => {
                 map.getCanvas().style.cursor = '';
             });
+        };
+
+        const removeOverlay = async () => {
+            if (popup) {
+                popup.remove();
+            }
+            if (onClick) {
+                onClick.unsubscribe();
+            }
+            map.removeLayer('pmtiles-label');
+            map.removeLayer('pmtiles-line');
+            map.removeLayer('pmtiles-fill');
+            map.removeSource('pmtiles');
+            map.removeLayer('coverage-line');
+            map.removeLayer('coverage-fill');
+            map.removeSource('coverage');
         };
 
         const addBbox = () => {
@@ -245,24 +292,25 @@
             });
         };
 
-        const addHighlightSource = () => {
+        const addHighlightSource = (layer) => {
             const params = new URLSearchParams(window.location.search);
             if (!params.has('source')) {
                 return;
             }
+            const globalSource = getGlobalSource(layer);
             const source = params.get('source');
-            if (source !== 'glo30') {
+            if (source !== globalSource) {
                 map.setLayoutProperty('coverage-fill', 'fill-sort-key', [
                     'match',
                     ['get', 'source'],
-                    'glo30', 0,
+                    globalSource, 0,
                     source, 2,
                     1
                 ]);
                 map.setPaintProperty('coverage-fill', 'fill-color', [
                     'match',
                     ['get', 'source'],
-                    'glo30',
+                    globalSource,
                     'rgba(255, 255, 255, 0.3)',
                     source,
                     'rgba(241, 196, 15, 1.0)',
@@ -273,13 +321,13 @@
                 map.setLayoutProperty('coverage-fill', 'fill-sort-key', [
                     'match',
                     ['get', 'source'],
-                    'glo30', 1,
+                    globalSource, 1,
                     0
                 ]);
                 map.setPaintProperty('coverage-fill', 'fill-color', [
                     'match',
                     ['get', 'source'],
-                    'glo30',
+                    globalSource,
                     'rgba(241, 196, 15, 1.0)',
                     'rgba(26, 188, 156, 0.3)'
                 ]);
@@ -287,7 +335,7 @@
         }
 
         map.on('load', async () => {
-            addOverlay();
+            addOverlay(layer);
             addBbox();
             addHighlightSource();
         });
@@ -297,6 +345,15 @@
             url.searchParams.set('source', source);
             window.location.href = url.toString();
         }
+
+        layerSelect.addEventListener('change', () => {
+            removeOverlay();
+            addOverlay(layerSelect.value);
+            const params = new URLSearchParams(window.location.search);
+            params.set('layer', layer);
+            const newUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
+            history.replaceState(null, '', newUrl);
+        });
 
     </script>
 </body>
