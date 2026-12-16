@@ -1,0 +1,9 @@
+{
+    "name": "SWISSIMAGE",
+    "website": "https://www.swisstopo.admin.ch/de/orthobilder-swissimage-10-cm",
+    "license": "Open Government Data",
+    "producer": "Federal Office of Topography swisstopo",
+    "producer_short": "swisstopo",
+    "resolution": 0.1,
+    "access_year": 2026
+}

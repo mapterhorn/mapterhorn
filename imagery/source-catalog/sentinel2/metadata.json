@@ -1,0 +1,8 @@
+{
+    "name": "COPERNICUS SENTINEL2",
+    "website": "https://dataspace.copernicus.eu/news/2023-11-28-quarterly-cloudless-sentinel-2-mosaics-available-data-collections-and-copernicus",
+    "license": "COPERNICUS full, free and open license",
+    "producer": "Copernicus Sentinel data",
+    "resolution": 10.0,
+    "access_year": 2026
+}
