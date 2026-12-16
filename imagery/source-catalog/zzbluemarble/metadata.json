@@ -1,0 +1,9 @@
+{
+    "name": "Blue Marble: Next Generation",
+    "website": "https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/",
+    "license": "Public Domain (NASA)",
+    "producer": "NASA Earth Observatory",
+    "producer_short": "NASA",
+    "resolution": 500.0,
+    "access_year": 2026
+}
