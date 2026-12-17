@@ -4,11 +4,14 @@
   <img alt="Logo" src="https://mapterhorn.github.io/.github/brand/screen/mapterhorn-logo.png">
 </picture>
 
-Public terrain tiles for interactive web map visualizations
+Public terrain and imagery tiles for interactive web map visualizations
 
 ## Viewer
 
-[https://mapterhorn.com/viewer](https://mapterhorn.com/viewer)
+Mapterhorn Terrain: [https://mapterhorn.com/viewer?layer=terrain](https://mapterhorn.com/viewer?layer=terrain)
+
+Mapterhorn Imagery: [https://mapterhorn.com/viewer?layer=imagery](https://mapterhorn.com/viewer?layer=imagery)
+
 
 ## Examples
 
