@@ -90,8 +90,8 @@
         }
         map.addControl(new LogoControl(), 'bottom-left');
 
-        const getGlobalSource = (layer) => {
-            return layer === 'terrain' ? 'glo30' : 'zzbluemarble';
+        const getGlobalSources = (layer) => {
+            return layer === 'terrain' ? ['glo30'] : ['zzbluemarble', 'sentinel2'];
         }
 
         let onClick = null;
@@ -100,7 +100,7 @@
         const addOverlay = async (layer) => {
             const folder = layer === 'terrain' ? '' : 'imagery/';
             const idPrefix = layer === 'terrain' ? '' : 'imagery-';
-            const globalSource = getGlobalSource(layer);
+            const globalSources = getGlobalSources(layer);
 
             map.addSource('coverage', {
                 'type': 'vector',
@@ -114,18 +114,16 @@
                 'source-layer': 'coverage',
                 'layout': {
                     'fill-sort-key': [
-                        'match',
-                        ['get', 'source'],
-                        globalSource,
+                        'case',
+                        ['in', ['get', 'source'], ['literal', globalSources]],
                         0,
                         1
                     ]
                 },
                 'paint': {
                     'fill-color': [
-                        'match',
-                        ['get', 'source'],
-                        globalSource,
+                        'case',
+                        ['in', ['get', 'source'], ['literal', globalSources]],
                         'rgba(255, 255, 255, 0.3)',
                         'rgba(26, 188, 156, 0.3)'
                     ]
@@ -140,7 +138,7 @@
                     'line-width': 2,
                     'line-color': [
                         'case',
-                        ['==', ['get', 'source'], globalSource],
+                        ['in', ['get', 'source'], ['literal', globalSources]],
                         'rgba(255, 255, 255, 1.0)',
                         'rgba(26, 188, 156, 0.6)'
                     ]
@@ -297,37 +295,36 @@
             if (!params.has('source')) {
                 return;
             }
-            const globalSource = getGlobalSource(layer);
+            const globalSources = getGlobalSources(layer);
             const source = params.get('source');
-            if (source !== globalSource) {
+            if (!(source in globalSources)) {
                 map.setLayoutProperty('coverage-fill', 'fill-sort-key', [
-                    'match',
-                    ['get', 'source'],
-                    globalSource, 0,
-                    source, 2,
+                    'case',
+                    ['in', ['get', 'source'], ['literal', globalSources]],
+                    0,
+                    ['==', ['get', 'source'], source],
+                    2,
                     1
                 ]);
                 map.setPaintProperty('coverage-fill', 'fill-color', [
-                    'match',
-                    ['get', 'source'],
-                    globalSource,
+                    'case',
+                    ['in', ['get', 'source'], ['literal', globalSources]],
                     'rgba(255, 255, 255, 0.3)',
-                    source,
+                    ['==', ['get', 'source'], source],
                     'rgba(241, 196, 15, 1.0)',
                     'rgba(26, 188, 156, 0.3)'
                 ]);
             }
             else {
                 map.setLayoutProperty('coverage-fill', 'fill-sort-key', [
-                    'match',
-                    ['get', 'source'],
-                    globalSource, 1,
+                    'case',
+                    ['in', ['get', 'source'], ['literal', globalSources]],
+                    1,
                     0
                 ]);
                 map.setPaintProperty('coverage-fill', 'fill-color', [
-                    'match',
-                    ['get', 'source'],
-                    globalSource,
+                    'case',
+                    ['in', ['get', 'source'], ['literal', globalSources]],
                     'rgba(241, 196, 15, 1.0)',
                     'rgba(26, 188, 156, 0.3)'
                 ]);
@@ -350,7 +347,7 @@
             removeOverlay();
             addOverlay(layerSelect.value);
             const params = new URLSearchParams(window.location.search);
-            params.set('layer', layer);
+            params.set('layer', layerSelect.value);
             const newUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
             history.replaceState(null, '', newUrl);
         });
