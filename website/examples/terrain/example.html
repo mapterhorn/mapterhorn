@@ -35,33 +35,20 @@
             style: {
                 version: 8,
                 sources: {
-                    osm: {
+                    imagerySource: {
                         type: 'raster',
-                        tiles: ['https://a.tile.openstreetmap.org/{z}/{x}/{y}.png'],
-                        tileSize: 256,
-                        attribution: '<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap Contributors</a>',
-                        maxzoom: 19
+                        url: 'https://tiles.mapterhorn.com/imagery/tilejson.json',
                     },
                     terrainSource: {
                         type: 'raster-dem',
                         url: 'https://tiles.mapterhorn.com/tilejson.json',
                     },
-                    hillshadeSource: {
-                        type: 'raster-dem',
-                        url: 'https://tiles.mapterhorn.com/tilejson.json',
-                    }
                 },
                 layers: [
                     {
-                        id: 'osm',
+                        id: 'imagery',
                         type: 'raster',
-                        source: 'osm'
-                    },
-                    {
-                        id: 'hills',
-                        type: 'hillshade',
-                        source: 'hillshadeSource',
-                        paint: { 'hillshade-shadow-color': '#473B24' }
+                        source: 'imagerySource'
                     }
                 ],
                 terrain: {
