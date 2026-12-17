@@ -30,14 +30,13 @@ def upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoi
     '''
     command = f'aws s3 cp {directory}/{filename} s3://{bucket}/{key} --region {region} --endpoint "{endpoint}"'
     print(command)
-    return
     _, err = run_command(command)
     if err != '':
         print('err:', err)
         raise Exception(err)
 
 def handle_pmtiles(bucket, region, endpoint):
-    r = requests.get('https://download.mapterhorn.com/download_urls.json')
+    r = requests.get('https://download.mapterhorn.com/imagery/download_urls.json')
     if r.status_code != 200:
         raise Exception('Error: could not get online download_urls.json')
     
@@ -62,7 +61,7 @@ def handle_pmtiles(bucket, region, endpoint):
 
 def handle_tarballs(bucket, region, endpoint):
 
-    r = requests.get('https://download.mapterhorn.com/attribution.json')
+    r = requests.get('https://download.mapterhorn.com/imagery/attribution.json')
     if r.status_code != 200:
         raise Exception('Error: could not get online attribution.json')
 
@@ -91,37 +90,47 @@ if __name__ == '__main__':
     region = 'auto'
     endpoint = 'https://5521f1c60beed398e82b05eabc341142.r2.cloudflarestorage.com/'
     
-    directory = 'bundle-store'
-    for filename in [
-        'planet.pmtiles',
-        '7-66-44.pmtiles',
-        '7-66-45.pmtiles',
-        '7-67-44.pmtiles',
-        '7-67-45.pmtiles',
-    ]:
-        key = f'imagery/{filename}'
-        upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
+    # directory = 'bundle-store'
+    # for filename in [
+    #     'planet.pmtiles',
+    #     '7-66-44.pmtiles',
+    #     '7-66-45.pmtiles',
+    #     '7-67-44.pmtiles',
+    #     '7-67-45.pmtiles',
+    # ]:
+    #     key = f'imagery/{filename}'
+    #     upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
 
     # handle_pmtiles(bucket, region, endpoint)
 
+    # directory = 'tar-store'
+    # for filename in [
+    #     # 'swissimage.tar',
+    #     # 'sentinel2.tar',
+    #     # 'zzbluemarble.tar',
+    #     'glo30.tar',
+    # ]:
+    #     key = f'imagery/sources/{filename}'
+    #     upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
+
     # handle_tarballs(bucket, region, endpoint)
 
-    # directory = 'meta-store'
+    directory = 'meta-store'
 
     # filename = 'attribution.json'
-    # key = filename
+    # key = f'imagery/{filename}'
     # upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
 
     # filename = 'download_urls.json'
-    # key = filename
+    # key = f'imagery/{filename}'
     # upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
 
     # filename = 'coverage.pmtiles'
-    # key = filename
+    # key = f'imagery/{filename}'
     # upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
 
-    # filename = 'coverage-index.pmtiles'
-    # key = filename
-    # upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
+    filename = 'coverage-index.pmtiles'
+    key = f'imagery/{filename}'
+    upload_local_resource_to_s3(directory, filename, bucket, key, region, endpoint)
 
 
