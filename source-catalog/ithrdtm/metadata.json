@@ -1,0 +1,9 @@
+{
+    "name": "HR-DTM-5m v1.3, Italy (NOPRS and DTM 01 PCRFVG extract)",
+    "website": "https://doi.org/10.5281/zenodo.24009736",
+    "license": "CC BY 4.0",
+    "producer": "Mario Panza, Marina Muto, Mauro Rossi, Massimiliano Alvioli, Giulio Iovine and Ivan Marchesini (GEO-CNR)",
+    "producer_short": "GEO-CNR",
+    "resolution": 5.0,
+    "access_year": 2026
+}
