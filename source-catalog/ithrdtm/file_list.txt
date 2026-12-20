@@ -1,0 +1,2 @@
+https://zenodo.org/records/24009736/files/HRDTM5m_Mask_20mres.gpkg
+https://zenodo.org/records/24009736/files/HRDM5m_20261030_cog.tif

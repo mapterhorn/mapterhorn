@@ -1,0 +1,13 @@
+# Run from pipelines/. Keep the unmasked national DEM outside source-store.
+[no-cd]
+default:
+    wget --continue --directory-prefix=data/ithrdtm -i ../source-catalog/ithrdtm/file_list.txt
+    pixi run --script ../source-catalog/ithrdtm/prepare.py
+    pixi run --script source_bounds.py ithrdtm
+    pixi run --script source_polygonize.py ithrdtm 8
+    pixi run --script source_create_tarball.py ithrdtm
+
+[no-cd]
+sample:
+    head -1 ../source-catalog/ithrdtm/file_list.txt | wget --continue --directory-prefix=data/ithrdtm -i -
+    pixi run --script ../source-catalog/ithrdtm/prepare.py --sample
