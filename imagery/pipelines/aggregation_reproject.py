@@ -105,7 +105,11 @@ def contains_nodata_pixels(filepath):
                         return True
     return False
 
-# group source items by maxzoom and source
+def get_source_resolution(source):
+    with open(f'../source-catalog/{source}/metadata.json') as f:
+        return json.load(f)['resolution']
+
+# group source items by maxzoom and source, order by resolution and source
 def get_grouped_source_items(filepath):
     lines = []
     with open(filepath) as f:
@@ -121,7 +125,7 @@ def get_grouped_source_items(filepath):
             filename
         ))
     
-    line_tuples = sorted(line_tuples)
+    line_tuples = sorted(line_tuples, key=lambda t: (get_source_resolution(t[1]), t[1], t))
     grouped_source_items = []
 
     first_line_tuple = line_tuples[0]
