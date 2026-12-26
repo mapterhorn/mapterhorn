@@ -1,0 +1,9 @@
+{
+    "name": "Digitales Orthophoto RGB 20cm (DOP20 RGB)",
+    "website": "https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dop20rgb",
+    "license": "CC BY 4.0",
+    "producer": "Bayerische Vermessungsverwaltung",
+    "producer_short": "LDBV",
+    "resolution": 0.2,
+    "access_year": 2026
+}
