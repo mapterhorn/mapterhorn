@@ -1,0 +1,8 @@
+# Source preparation pipeline to be run from mapterhorn/imagery/pipelines folder
+[no-cd]
+default:
+    pixi run --script ../../pipelines/source_download.py at
+    pixi run --script source_slice.py at 16384
+    pixi run --script source_bounds.py at
+    pixi run --script source_polygonize.py at
+    pixi run --script source_create_tarball.py at
