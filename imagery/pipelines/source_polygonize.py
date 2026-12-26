@@ -57,13 +57,11 @@ def polygonize_source(source):
 def merge_two(in_filepath_a, in_filepath_b, out_filepath):
     if os.path.isfile(out_filepath):
         os.remove(out_filepath)
-    command = f'ogr2ogr -f GPKG {out_filepath} {in_filepath_a} -nln out'
-    # command = f'ogr2ogr -f GPKG -t_srs EPSG:3857 {out_filepath} {in_filepath_a} -nln out'
+    command = f'ogr2ogr -f GPKG -t_srs EPSG:3857 {out_filepath} {in_filepath_a} -nln out'
 
     run_command(command)
 
-    command = f'ogr2ogr -f GPKG -append {out_filepath} {in_filepath_b} -nln out'
-    # command = f'ogr2ogr -f GPKG -append -t_srs EPSG:3857 {out_filepath} {in_filepath_b} -nln out'
+    command = f'ogr2ogr -f GPKG -append -t_srs EPSG:3857 {out_filepath} {in_filepath_b} -nln out'
 
     run_command(command)
 
