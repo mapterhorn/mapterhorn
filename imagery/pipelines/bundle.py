@@ -137,6 +137,9 @@ def create_archive(filepaths, name):
     tile_data_length = 0
     print('dry run over input tiles...')
     for filepath in filepaths:
+        # aggregation writes an empty file if all tiles are transparent
+        if os.path.getsize(filepath) == 0:
+            continue
         filename = filepath.split('/')[-1]
         z, x, y, child_z = [int(a) for a in filename.replace('.pmtiles', '').split('-')]    
         max_z = max(max_z, child_z)

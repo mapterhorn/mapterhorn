@@ -1,0 +1,9 @@
+{
+    "name": "BD ORTHO® 20 cm Metropolitan France",
+    "website": "https://www.data.gouv.fr/datasets/bd-ortho-r",
+    "license": "Licence Ouverte / Open Licence version 2.0",
+    "producer": "Institut national de l'information géographique et forestière IGN",
+    "producer_short": "IGN",
+    "resolution": 0.2,
+    "access_year": 2026
+}
