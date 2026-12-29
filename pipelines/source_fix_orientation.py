@@ -22,7 +22,7 @@ def run_command(command):
 
 def fix_orientation(filepath):
     run_command(f'mv {filepath} {filepath}.bak')
-    run_command(f'gdalwarp -of COG -co BLOCKSIZE=512 -co OVERVIEWS=NONE -co SPARSE_OK=YES -co BIGTIFF=YES -co COMPRESS=LERC -co MAX_Z_ERROR=0.001 "{filepath}.bak" "{filepath}"', silent=True)
+    run_command(f'gdalwarp -of COG -co BLOCKSIZE=512 -co OVERVIEWS=NONE -co SPARSE_OK=YES -co BIGTIFF=YES -co COMPRESS=LERC -co MAX_Z_ERROR=0.001 "{filepath}.bak" "{filepath}"')
     run_command(f'rm {filepath}.bak')
 
 def main(source):
