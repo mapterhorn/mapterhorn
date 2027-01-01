@@ -89,9 +89,10 @@ def download(sheet):
 def get_gaps(sheet):
     x, y, _ = sheet
     filepath = f'laz/{x}_{y}.laz'
-    if not os.path.isfile(filepath):
-        return []
     left, top = x * 1000, (y + 1) * 1000
+    whole_sheet = [box(left, top - 1000, left + 1000, top)]
+    if not os.path.isfile(filepath):
+        return whole_sheet
     points = laspy.read(filepath)
     cols = ((np.asarray(points.x) - left) // CELL).astype(int)
     rows = ((top - np.asarray(points.y)) // CELL).astype(int)
@@ -100,7 +101,7 @@ def get_gaps(sheet):
     scanned[rows[valid], cols[valid]] = True
     if not scanned.any():
         print(f'no laser points inside of {x}_{y}')
-        return []
+        return whole_sheet
 
     gaps = ndimage.distance_transform_edt(~scanned) * CELL > REACH
     if not gaps.any():
