@@ -22,6 +22,8 @@ The source pipeline has multiple parts that are needed to bring source files int
 
 `source_set_nodata.py`: Use this to set a NODATA value if it is missing.
 
+`source_mask.py`: Use this to set all pixels inside of given polygons to NODATA, for example where a source contains made-up heights outside of the scanned area. The polygon file can have any CRS.
+
 `source_normalize_filenames.py`: Use this if you have strange filenames.
 
 `source_bounds.py`: Required script. Creates `source-store/{source}/bounds.csv` needed for the aggregation covering stage.

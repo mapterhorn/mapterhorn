@@ -7044,7 +7044,6 @@ https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_391_42.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_391_43.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_391_44.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_391_45.txt
-https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_35.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_36.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_37.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_572_127.txt
@@ -7131,7 +7130,6 @@ https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_42.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_43.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_44.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_392_45.txt
-https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_393_35.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_393_36.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_393_37.txt
 https://gis.arso.gov.si/lidar/dmr1/b_21/D96TM/TM1_393_38.txt
@@ -8431,7 +8429,6 @@ https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_509_165.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_509_166.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_509_167.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_509_168.txt
-https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_509_169.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_510_140.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_510_141.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_510_142.txt
@@ -9801,6 +9798,10 @@ https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_497_156.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_497_157.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_497_158.txt
 https://gis.arso.gov.si/lidar/dmr1/b_23/D96TM/TM1_497_159.txt
+https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_141.txt
+https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_142.txt
+https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_153.txt
+https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_158.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_555_157.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_555_158.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_555_159.txt
@@ -9828,6 +9829,7 @@ https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_556_141.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_556_142.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_556_143.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_556_144.txt
+https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_556_147.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_566_160.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_566_161.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_566_162.txt
@@ -11018,7 +11020,6 @@ https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_615_156.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_615_157.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_615_158.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_615_159.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_148.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_149.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_150.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_151.txt
@@ -11030,7 +11031,6 @@ https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_156.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_157.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_158.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_616_159.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_617_148.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_617_149.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_617_150.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_617_151.txt
@@ -11118,7 +11118,6 @@ https://gis.arso.gov.si/lidar/dmr1/b_34/D96TM/TM1_498_123.txt
 https://gis.arso.gov.si/lidar/dmr1/b_34/D96TM/TM1_498_124.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_617_155.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_617_156.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_618_148.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_618_149.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_618_150.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_618_151.txt
@@ -11133,12 +11132,8 @@ https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_620_151.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_621_148.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_621_149.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_621_150.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_622_147.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_622_148.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_622_149.txt
 https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_622_150.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_623_148.txt
-https://gis.arso.gov.si/lidar/dmr1/b_24/D96TM/TM1_623_149.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_135.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_136.txt
 https://gis.arso.gov.si/lidar/dmr1/b_25/D96TM/TM1_554_137.txt
