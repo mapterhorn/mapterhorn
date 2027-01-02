@@ -19,6 +19,8 @@ import subprocess
 def run_command(command):
     p = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     stdout, stderr = p.communicate()
+    if p.returncode != 0:
+        raise RuntimeError(f'command failed: {command}\n{stderr.decode()}')
     return stdout.decode(), stderr.decode()
 
 def polygonize_tif(source, filename):
@@ -54,7 +56,7 @@ def merge_source(source):
     for j, filename in enumerate(filenames[1:]):
         if j % 100 == 0:
             print(f'{j:_} / {len(filenames):_}')
-        command = f'ogr2ogr -f GPKG -update -append {merged_filepath} polygon-store/{source}/{filename}.gpkg -nln out -append -addfields'
+        command = f'ogr2ogr -f GPKG -update -append {merged_filepath} polygon-store/{source}/{filename}.gpkg -nln out -addfields'
         run_command(command)
     union_filepath = f'polygon-store/{source}.gpkg'
     if os.path.isfile(union_filepath):
